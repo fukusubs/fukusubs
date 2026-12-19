@@ -191,7 +191,7 @@
         .filter(Boolean).map(b => `<span class="badge">${b}</span>`).join("");
       const epList = document.getElementById("epList");
       epList.innerHTML = (anime.episodes || []).map((ep, i) => `
-        <button class="ep-btn" data-url="${ep.embedUrl || ""}" data-index="${i}">${ep.title || ep.num + ". Bölüm"}</button>
+        <button class="ep-btn" data-url="${ep.embedUrl || ep.embed || ""}" data-index="${i}">${ep.title || ep.num + ". Bölüm"}</button>
       `).join("");
       const buttons = epList.querySelectorAll(".ep-btn");
       buttons.forEach(btn => {
